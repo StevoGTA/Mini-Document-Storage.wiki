@@ -25,6 +25,7 @@ Association Register
 		=> authorization (header) (optional)
 ```
 
+```
 Association Update
 	PUT /v1/association/:documentStorageID/:name
 	//	=> documentStorageID (path)
@@ -38,7 +39,9 @@ Association Update
 	//			}
 	//		]
 	//	=> authorization (header) (optional)
+```
 
+```
 Association Get
 	GET /v1/association/:documentStorageID/:name
 	//	=> documentStorageID (path)
@@ -93,7 +96,9 @@ Association Get
 	//			},
 	//			...
 	//		]
+```
 
+```
 Association Get Value
 	GET /v1/association/:documentStorageID/:name/:action
 	//	=> documentStorageID (path)
@@ -110,9 +115,11 @@ Association Get Value
 	//			cachedValueName1 :Int,
 	//			..
 	//		}
+```
 
 ### Cache
 
+```
 Cache Register
 	PUT /v1/cache/:documentStorageID
 	//	=> documentStorageID (path)
@@ -130,9 +137,11 @@ Cache Register
 	//							...
 	//				 		   ]
 	//	=> authorization (header) (optional)
+```
 
 ### Collection
 
+```
 Collection Register
 	PUT /v1/collection/:documentStorageID
 	//	=> documentStorageID (path)
@@ -149,7 +158,9 @@ Collection Register
 	//									  },
 	//		}
 	//	=> authorization (header) (optional)
+```
 
+```
 Collection Get Document Count
 	HEAD /v1/collection/:documentStorageID/:name
 	//	=> documentStorageID (path)
@@ -158,7 +169,9 @@ Collection Get Document Count
 	//
 	//	<= HTTP Status 409 if collection is out of date => call endpoint again
 	//	<= Content-Range Header
+```
 
+```
 Collection Get
 	GET /v1/collection/:documentStorageID/:name
 	//	=> documentStorageID (path)
@@ -205,9 +218,11 @@ Collection Get
 	//			},
 	//			...
 	//		]
+```
 
 ### Document
 
+```
 Document Create
 	POST /v1/document/:documentStorageID/:type
 	//	=> documentStorageID (path)
@@ -237,7 +252,9 @@ Document Create
 	//			},
 	//			...
 	//		]
+```
 
+```
 Document Get Count
 	HEAD /v1/document/:documentStorageID/:type
 	//	=> documentStorageID (path)
@@ -245,7 +262,9 @@ Document Get Count
 	//	=> authorization (header) (optional)
 	//
 	//	<= Content-Range Header
+```
 
+```
 Document Get
 	GET /v1/document/:documentStorageID/:type
 	//	=> documentStorageID (path)
@@ -295,7 +314,9 @@ Document Get
 	//			},
 	//			...
 	//		]
+```
 
+```
 Document Update
 	PATCH /v1/document/:documentStorageID/:type
 	//	=> documentStorageID (path)
@@ -332,7 +353,9 @@ Document Update
 	//			},
 	//			...
 	//		]
+```
 
+```
 Document Attachment Add
 	POST /v1/document/:documentStorageID/:type/:documentID/attachment
 	//	=> documentStorageID (path)
@@ -353,7 +376,9 @@ Document Attachment Add
 	//			"id" :String,
 	//			"revision" :Int
 	//		}
+```
 
+```
 Document Attachment Get
 	GET /v1/document/:documentStorageID/:type/:documentID/attachment/:attachmentID
 	//	=> documentStorageID (path)
@@ -363,7 +388,9 @@ Document Attachment Get
 	//	=> authorization (header) (optional)
 	//
 	//	<= data
+```
 
+```
 Document Attachment Update
 	PATCH /v1/document/:documentStorageID/:type/:documentID/attachment/:attachmentID
 	//	=> documentStorageID (path)
@@ -384,7 +411,9 @@ Document Attachment Update
 	//		{
 	//			"revision" :Int
 	//		}
+```
 
+```
 Document Attachment Remove
 	DELETE /v1/document/:documentStorageID/:type/:documentID/attachment/:attachmentID
 	//	=> documentStorageID (path)
@@ -392,9 +421,11 @@ Document Attachment Remove
 	//	=> documentID (path)
 	//	=> attachmentID (path)
 	//	=> authorization (header) (optional)
+```
 
 ### Index
 
+```
 Index Register
 	PUT /v1/index/:documentStorageID
 	//	=> documentStorageID (path)
@@ -410,7 +441,9 @@ Index Register
 	//							    },
 	//		}
 	//	=> authorization (header) (optional)
+```
 
+```
 Index Get
 	GET /v1/index/:documentStorageID/:name
 	//	=> documentStorageID (path)
@@ -453,9 +486,11 @@ Index Get
 	//				},
 	//			...
 	//		}
+```
 
 ### Info
 
+```
 Info Get
 	GET /v1/info/:documentStorageID
 	//	=> documentStorageID (path)
@@ -466,7 +501,9 @@ Info Get
 	//		"key" :String
 	//		...
 	//	   ]
+```
 
+```
 Info Set
 	POST /v1/info/:documentStorageID
 	//	=> documentStorageID (path)
@@ -476,9 +513,11 @@ Info Set
 	//			...
 	//		]
 	//	=> authorization (header) (optional)
+```
 
 ### Internal
 
+```
 Internal Set
 	POST /v1/internal/:documentStorageID
 	//	=> documentStorageID (path)
@@ -488,3 +527,4 @@ Internal Set
 	//			...
 	//		]
 	//	=> authorization (header) (optional)
+```
