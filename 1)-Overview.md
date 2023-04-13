@@ -16,7 +16,7 @@ Finally, for simple storage needs, there is a read/write global key/value store 
 Mini Document Storage can be deployed in many scenarios and additional scenario support is being added regularly.
 
 For native applications, the following deployment scenarios are available:
-|Deployment|Support|Details|
+|Deployment      |Support|Details|
 |:---------------|:-:|:-|
 |Swift Ephemeral |Full|Swift deployment providing full API implementation backed by in-memory storage that is not persisted between launches|
 |Swift SQLite    |Full|Swift deployment providing full API implementation backed by SQLite storage|
