@@ -5,10 +5,6 @@ Caches provide a performant way to retrieve specific properties about Documents 
 Caches work by calling a function any time a relevant Document is created or updated.  This function simply retrieves a property value from the Document.  In certain deployments, there are "built-in" functions that can be referenced while in other deployments, the function must always be provided.
 
 ### Properties
-		static	let	nameTableColumn = SQLiteTableColumn("name", .text, [.notNull, .unique])
-		static	let	typeTableColumn = SQLiteTableColumn("type", .text, [.notNull])
-		static	let	relevantPropertiesTableColumn = SQLiteTableColumn("relevantProperties", .text, [.notNull])
-		static	let	infoTableColumn = SQLiteTableColumn("info", .blob, [.notNull])
 
 |Property|Description|
 |:--|:--|
