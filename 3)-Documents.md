@@ -19,8 +19,8 @@ Documents have the following inherent properties.  All other properties needed b
 
 ### Details
 
-`type`: The type is a string defined by the Client to separate this Document from Documents of other types.  The `type` is used by the rest of the system also as a way to separate things.
-`id`: The `id` is a UUID for guaranteed global uniqueness converted to a Base64 string for compactness.
+`type`: The type is a string defined by the Client to separate this Document from Documents of other types.  The `type` is used by the rest of the system also as a way to separate things.  
+`id`: The `id` is a UUID for guaranteed global uniqueness converted to a Base64 string for compactness.  
 `creationDate`: The Date the Document was created.  The Date itself is implementation-specific to allow each deployment to integrate into its platform the best.  For example, the Swift deployments use the native Swift Date object, while the JS deployments use the RFC3339 "extended" string format.
 `modificationDate`: The Date the Document was created or last updated.  The system automatically updates this any time the Document `active`, `payload`, or `attachments` change.  The implementation are the same as for `creationDate`.
 `revision`: The `revision` is a monotonically increasing integer per Document type, maintained by the system.  Each Document of a particular `type` has a unique `revision`.
