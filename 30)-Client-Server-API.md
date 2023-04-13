@@ -13,14 +13,14 @@
 
 Association Register
 	PUT /v1/association/:documentStorageID
-	//	=> documentStorageID (path)
-	//	=> json (body)
-	//		{
-	//			"name" :String
-	//			"fromDocumentType" :String,
-	//			"toDocumentType" :String,
-	//		}
-	//	=> authorization (header) (optional)
+		=> documentStorageID (path)
+		=> json (body)
+			{
+				"name" :String
+				"fromDocumentType" :String,
+				"toDocumentType" :String,
+			}
+		=> authorization (header) (optional)
 
 Association Update
 	PUT /v1/association/:documentStorageID/:name
