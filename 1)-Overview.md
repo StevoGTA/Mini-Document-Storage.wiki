@@ -30,10 +30,3 @@ For client/server applications, the following deployment scenarios are available
 
 - JS Client (full support)
 - Swift Client (full support)
-
-
-
-
-- George Washington
-* John Adams
-+ Thomas Jefferson
