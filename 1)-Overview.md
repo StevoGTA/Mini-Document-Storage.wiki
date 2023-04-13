@@ -1,4 +1,4 @@
-# Architecture #
+### Architecture
 Fundamentally, Mini Document Storage is built on Documents.  Documents have a type, payload, and optional Attachments among other inherent properties.  Interacting with the system is largely about creating, retrieving, and updating Documents and their Attachments.
 
 Documents can be automatically grouped together in Collections.  A Document can be in any number of Collections or no Collections at all.  For example, Song Documents may be arranged by having Collections based on Artist or Genre.
