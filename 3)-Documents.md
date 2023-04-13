@@ -1,7 +1,7 @@
 Documents have the following inherent properties:
 
 | Property | Description |
-|:--:|:--|
+|:--|:--|
 |type|Client-defined String|
 |id|Base64-encoded UUID|
 |creationDate|Date the Document was created|
