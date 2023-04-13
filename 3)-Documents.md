@@ -1,7 +1,7 @@
 Documents have the following inherent properties:
 
 | Property | Description |
-|-----:|-----------|
-|     1| Javascript|
+|--|--|
+|id| Base64-encoded UUID|
 |     2| Python    |
 |     3| SQL       |
