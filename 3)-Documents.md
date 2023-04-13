@@ -10,3 +10,4 @@ Documents have the following inherent properties:
 |active|Flag indicating this Document is active|
 |payload|Key/value dictionary or map|
 |attachments|Array of Attachment info|
+
