@@ -1,6 +1,6 @@
 Documents have the following inherent properties:
 
-| Rank | Languages |
+| Property | Description |
 |-----:|-----------|
 |     1| Javascript|
 |     2| Python    |
