@@ -22,8 +22,8 @@ For native applications, the following deployment scenarios are available:
 |Swift SQLite|Full|Swift deployment providing full API implementation backed by SQLite storage|
 |C++ Ephemeral|Limited|C++ deployment providing limited API implementation backed by in-memory storage that is not persisted between launches|
 |C++ SQLite|Limited|C++ deployment providing limited API implementation backed by SQLite storage|
-|Kotlin Ephemeral|Limited|Kotlin deployment providing limited API implementation backed by in-memory storage that is not persisted between launches|
-|Kotlin SQLite|Limited|Kotlin deployment providing limited API implementation backed by SQLite storage|
+|Android Ephemeral|Limited|Android deployment providing limited API implementation backed by in-memory storage that is not persisted between launches|
+|Android SQLite|Limited|Android deployment providing limited API implementation backed by SQLite storage|
 
 For client/server applications, the following deployment scenarios are available:
 |Deployment|Support|Details|
