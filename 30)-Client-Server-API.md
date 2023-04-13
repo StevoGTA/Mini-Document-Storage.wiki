@@ -1,4 +1,5 @@
 ### General
+```
 	Return status codes
 		200: Success
 		400: Invalid request
@@ -7,10 +8,11 @@
 			Return body is JSON {error: "Invalid authorization"}
 		500: Server internal error
 			Return body is JSON {error: "Internal error"}
-
+```
 
 ### Association
 
+```
 Association Register
 	PUT /v1/association/:documentStorageID
 		=> documentStorageID (path)
@@ -21,6 +23,7 @@ Association Register
 				"toDocumentType" :String,
 			}
 		=> authorization (header) (optional)
+```
 
 Association Update
 	PUT /v1/association/:documentStorageID/:name
