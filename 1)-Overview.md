@@ -16,17 +16,20 @@ Finally, for simple storage needs, there is a read/write global key/value store 
 Mini Document Storage can be deployed in many scenarios and additional scenario support is being added regularly.
 
 For native applications, the following deployment scenarios are available:
-- Swift Ephemeral (full support)
-- Swift SQLite (full support)
-- C++ Ephemeral (limited support)
-- C++ SQLite (limited support)
-- Kotlin Ephemeral (limited support)
-- Kotlin SQLite (limited support)
+|Deployment|Support|Details|
+|:-|:-:|:-|
+|Swift Ephemeral|Full||
+|Swift SQLite|Full||
+|C++ Ephemeral|Limited||
+|C++ SQLite|Limited||
+|Kotlin Ephemeral|Limited||
+|Kotlin SQLite|Limited||
 
 For client/server applications, the following deployment scenarios are available:
-- JS Server (full support)
-- Swift Ephemeral Server (full support)
-- Swift SQLite Server (full support)
+|JS Server|Full||
+|Swift Ephemeral Server|Full||
+|Swift SQLite Server|Full||
 
-- JS Client (full support)
-- Swift Client (full support)
+|JS Client|Full||
+|Swift Client|Full||
+
