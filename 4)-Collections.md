@@ -1,6 +1,8 @@
 ### Overview
 
-Collections provide an easy way to automatically group Documents together.  Collections are maintained by the system as Documents are created, updated, and marked as not active.  At any time, the Client can query the count of Documents in the Collection or the Collection contents.
+Collections provide an easy way to automatically group Documents together.  Collections are maintained by the system as Documents are created and updated.  At any time, the Client can query the count of Documents in the Collection or the Collection contents.
+
+Collections work by calling a function any time a relevant Document is created or updated.  This function determines if this Document is in or not in the Collection.  In certain deployments, there are "built-in" functions that can be referenced while in other deployments, the function must always be provided.
 
 ### Properties
 
