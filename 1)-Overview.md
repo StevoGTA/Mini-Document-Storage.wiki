@@ -18,18 +18,21 @@ Mini Document Storage can be deployed in many scenarios and additional scenario 
 For native applications, the following deployment scenarios are available:
 |Deployment|Support|Details|
 |:-|:-:|:-|
-|Swift Ephemeral|Full||
-|Swift SQLite|Full||
-|C++ Ephemeral|Limited||
-|C++ SQLite|Limited||
-|Kotlin Ephemeral|Limited||
-|Kotlin SQLite|Limited||
+|Swift Ephemeral|Full|Swift deployment providing full API implementation backed by in-memory storage that is not persisted between launches|
+|Swift SQLite|Full|Swift deployment providing full API implementation backed by SQLite storage|
+|C++ Ephemeral|Limited|C++ deployment providing limited API implementation backed by in-memory storage that is not persisted between launches|
+|C++ SQLite|Limited|C++ deployment providing limited API implementation backed by SQLite storage|
+|Kotlin Ephemeral|Limited|Kotlin deployment providing limited API implementation backed by in-memory storage that is not persisted between launches|
+|Kotlin SQLite|Limited|Kotlin deployment providing limited API implementation backed by SQLite storage|
 
 For client/server applications, the following deployment scenarios are available:
-|JS Server|Full||
-|Swift Ephemeral Server|Full||
-|Swift SQLite Server|Full||
+|Deployment|Support|Details|
+|:-|:-:|:-|
+|JS Server/MySQL|Full|npm package providing full API implementation backed by MySQL|
+|Swift Ephemeral Server|Full|Swift deployment providing full API implementation backed by in-memory storage that is not persisted between launches|
+|Swift SQLite Server|Full|Swift deployment providing full API implementation backed by SQLite storage|
 
-|JS Client|Full||
-|Swift Client|Full||
-
+|Deployment|Support|Details|
+|:-|:-:|:-|
+|JS Client|Full|npm package providing full API access|
+|Swift Client|Full|Swift module providing full API access|
