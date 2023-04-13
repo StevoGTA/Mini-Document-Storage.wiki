@@ -1,6 +1,10 @@
-Documents have the following inherent properties:
+### Overview
+The Document is the core of the system.  
 
-| Property | Description |
+### Properties
+Documents have the following inherent properties.  All other properties needed by the Client are stored in the `payload`.
+
+|Property|Description|
 |:--|:--|
 |type|Client-defined String|
 |id|Base64-encoded UUID|
@@ -10,4 +14,8 @@ Documents have the following inherent properties:
 |active|Flag indicating this Document is active|
 |payload|Key/value dictionary or map|
 |attachments|Array of Attachment info|
+
+
+
+### Interactions
 
