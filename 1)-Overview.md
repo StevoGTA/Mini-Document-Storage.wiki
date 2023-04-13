@@ -10,3 +10,23 @@ Documents can be related to each other through Associations.  An Association is 
 In addition, it's possible to create a Cache for quick access to specific properties of Documents.  For example, creating a Cache of the length of Song Documents would allow a Playlist Association to quickly determine the total runtime of the Playlist.
 
 Finally, for simple storage needs, there is a read/write global key/value store called Info and a write-only key/value store called Internal.
+
+### Deployments
+
+Mini Document Storage can be deployed in many scenarios and additional scenario support is being added regularly.
+
+For native applications, the following deployment scenarios are available:
+-Swift Ephemeral (full support)
+-Swift SQLite (full support)
+-C++ Ephemeral (limited support)
+-C++ SQLite (limited support)
+-Kotlin Ephemeral (limited support)
+-Kotlin SQLite (limited support)
+
+For client/server applications, the following deployment scenarios are available:
+-JS Server (full support)
+-Swift Ephemeral Server (full support)
+-Swift SQLite Server (full support)
+
+-JS Client (full support)
+-Swift Client (full support)
