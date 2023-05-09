@@ -480,10 +480,11 @@ Info Get V1
         => documentStorageID (path)
         => key (query) (can specify multiple)
     
-        <= {
-            "key" :String
-            ...
-           }
+        <= json
+            {
+                key (String) :String,
+                ...
+            }
 ```
 
 ```
@@ -492,7 +493,7 @@ Info Set V1
         => documentStorageID (path)
         => json (body)
             {
-                "key :String,
+                key (String) :String,
                 ...
             }
 ```
@@ -505,7 +506,7 @@ Internal Set V1
         => documentStorageID (path)
         => json (body)
             {
-                "key :String,
+                key (String) :String,
                 ...
             }
 ```
