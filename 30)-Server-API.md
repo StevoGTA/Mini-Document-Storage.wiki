@@ -22,7 +22,6 @@ Association Register
                 "fromDocumentType" :String,
                 "toDocumentType" :String,
             }
-        => authorization (header) (optional)
 ```
 
 ```
@@ -38,7 +37,6 @@ Association Update
                     "toID :String
                 }
             ]
-        => authorization (header) (optional)
 ```
 
 ```
@@ -50,7 +48,6 @@ Association Get
         => startIndex (query) (optional, default is 0)
         => count (query) (optional, default is all)
         => fullInfo (query) (optional, default is 0)
-        => authorization (header) (optional)
     
         <= Content-Range Header
         <= json (no fromID nor toID given)
@@ -109,7 +106,6 @@ Association Get Value
         => fromID (query) (can specify multiple)
         => cacheName (query)
         => cachedValueName (query) (can specify multiple)
-        => authorization (header) (optional)
     
         <= HTTP Status 409 if cache is out of date => call endpoint again
         <= json
@@ -138,7 +134,6 @@ Cache Register
                                 },
                                 ...
                                 ]
-        => authorization (header) (optional)
 ```
 
 ### Collection
@@ -159,7 +154,6 @@ Collection Register
                                                 ...
                                           },
             }
-        => authorization (header) (optional)
 ```
 
 ```
@@ -167,7 +161,6 @@ Collection Get Document Count
     HEAD /v1/collection/:documentStorageID/:name
         => documentStorageID (path)
         => name (path)
-        => authorization (header) (optional)
     
         <= HTTP Status 409 if collection is out of date => call endpoint again
         <= Content-Range Header
@@ -181,7 +174,6 @@ Collection Get
         => startIndex (query) (optional, default is 0)
         => count (query) (optional, default is all)
         => fullInfo (query) (optional, default is 0)
-        => authorization (header) (optional)
     
         <= HTTP Status 409 if collection is out of date => call endpoint again
         <= Content-Range Header
@@ -242,7 +234,6 @@ Document Create
                 },
                 ...
             ]
-        => authorization (header) (optional)
     
         <= json
             [
@@ -261,7 +252,6 @@ Document Get Count
     HEAD /v1/document/:documentStorageID/:type
         => documentStorageID (path)
         => documentType (path)
-        => authorization (header) (optional)
     
         <= Content-Range Header
 ```
@@ -278,7 +268,6 @@ Document Get
         => id (query) (can specify multiple)
     
         => fullInfo (query) (optional, default is 0)
-        => authorization (header) (optional)
     
         <= Content-Range Header
         <= json (fullInfo == 0)
@@ -339,7 +328,6 @@ Document Update
                 },
                 ...
             ]
-        => authorization (header) (optional)
     
         <= json
             [
@@ -371,7 +359,6 @@ Document Attachment Add
                         },
                 "content" :String (Base64 encoded)
             }
-        => authorization (header) (optional)
     
         <= json
             {
@@ -387,7 +374,6 @@ Document Attachment Get
         => type (path)
         => documentID (path)
         => attachmentID (path)
-        => authorization (header) (optional)
     
         <= data
 ```
@@ -407,7 +393,6 @@ Document Attachment Update
                         },
                 "content" :String (Base64 encoded)
             }
-        => authorization (header) (optional)
     
         <= json
             {
@@ -422,7 +407,6 @@ Document Attachment Remove
         => type (path)
         => documentID (path)
         => attachmentID (path)
-        => authorization (header) (optional)
 ```
 
 ### Index
@@ -442,7 +426,6 @@ Index Register
                                         ...
                                     },
             }
-        => authorization (header) (optional)
 ```
 
 ```
@@ -452,7 +435,6 @@ Index Get
         => name (path)
         => key (query) (can specify multiple)
         => fullInfo (query) (optional, default is 0)
-        => authorization (header) (optional)
     
         <= HTTP Status 409 if collection is out of date => call endpoint again
         <= json (fullInfo == 0)
@@ -497,7 +479,6 @@ Info Get
     GET /v1/info/:documentStorageID
         => documentStorageID (path)
         => key (query) (can specify multiple)
-        => authorization (header) (optional)
     
         <= [
             "key" :String
@@ -514,7 +495,6 @@ Info Set
                 "key" :String
                 ...
             ]
-        => authorization (header) (optional)
 ```
 
 ### Internal
@@ -528,5 +508,4 @@ Internal Set
                 "key" :String
                 ...
             ]
-        => authorization (header) (optional)
 ```
