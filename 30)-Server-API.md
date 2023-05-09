@@ -13,7 +13,7 @@ Return status codes
 ### Association
 
 ```
-Association Register
+Association Register V1
     PUT /v1/association/:documentStorageID
         => documentStorageID (path)
         => json (body)
@@ -25,7 +25,7 @@ Association Register
 ```
 
 ```
-Association Update
+Association Update V1
     PUT /v1/association/:documentStorageID/:name
         => documentStorageID (path)
         => name (path)
@@ -40,7 +40,7 @@ Association Update
 ```
 
 ```
-Association Get
+Association Get V1
     GET /v1/association/:documentStorageID/:name
         => documentStorageID (path)
         => name (path)
@@ -98,7 +98,7 @@ Association Get
 ```
 
 ```
-Association Get Value
+Association Get Value V1
     GET /v1/association/:documentStorageID/:name/:action
         => documentStorageID (path)
         => name (path)
@@ -118,7 +118,7 @@ Association Get Value
 ### Cache
 
 ```
-Cache Register
+Cache Register V1
     PUT /v1/cache/:documentStorageID
         => documentStorageID (path)
         => json (body)
@@ -139,7 +139,7 @@ Cache Register
 ### Collection
 
 ```
-Collection Register
+Collection Register V1
     PUT /v1/collection/:documentStorageID
         => documentStorageID (path)
         => json (body)
@@ -157,7 +157,7 @@ Collection Register
 ```
 
 ```
-Collection Get Document Count
+Collection Get Document Count V1
     HEAD /v1/collection/:documentStorageID/:name
         => documentStorageID (path)
         => name (path)
@@ -167,7 +167,7 @@ Collection Get Document Count
 ```
 
 ```
-Collection Get
+Collection Get V1
     GET /v1/collection/:documentStorageID/:name
         => documentStorageID (path)
         => name (path)
@@ -217,7 +217,7 @@ Collection Get
 ### Document
 
 ```
-Document Create
+Document Create V1
     POST /v1/document/:documentStorageID/:type
         => documentStorageID (path)
         => documentType (path)
@@ -248,7 +248,7 @@ Document Create
 ```
 
 ```
-Document Get Count
+Document Get Count V1
     HEAD /v1/document/:documentStorageID/:type
         => documentStorageID (path)
         => documentType (path)
@@ -257,7 +257,7 @@ Document Get Count
 ```
 
 ```
-Document Get
+Document Get V1
     GET /v1/document/:documentStorageID/:type
         => documentStorageID (path)
         => documentType (path)
@@ -308,7 +308,7 @@ Document Get
 ```
 
 ```
-Document Update
+Document Update V1
     PATCH /v1/document/:documentStorageID/:type
         => documentStorageID (path)
         => documentType (path)
@@ -346,7 +346,7 @@ Document Update
 ```
 
 ```
-Document Attachment Add
+Document Attachment Add V1
     POST /v1/document/:documentStorageID/:type/:documentID/attachment
         => documentStorageID (path)
         => type (path)
@@ -368,7 +368,7 @@ Document Attachment Add
 ```
 
 ```
-Document Attachment Get
+Document Attachment Get V1
     GET /v1/document/:documentStorageID/:type/:documentID/attachment/:attachmentID
         => documentStorageID (path)
         => type (path)
@@ -379,7 +379,7 @@ Document Attachment Get
 ```
 
 ```
-Document Attachment Update
+Document Attachment Update V1
     PATCH /v1/document/:documentStorageID/:type/:documentID/attachment/:attachmentID
         => documentStorageID (path)
         => type (path)
@@ -401,7 +401,7 @@ Document Attachment Update
 ```
 
 ```
-Document Attachment Remove
+Document Attachment Remove V1
     DELETE /v1/document/:documentStorageID/:type/:documentID/attachment/:attachmentID
         => documentStorageID (path)
         => type (path)
@@ -412,7 +412,7 @@ Document Attachment Remove
 ### Index
 
 ```
-Index Register
+Index Register V1
     PUT /v1/index/:documentStorageID
         => documentStorageID (path)
         => json (body)
@@ -429,7 +429,7 @@ Index Register
 ```
 
 ```
-Index Get
+Index Get V1
     GET /v1/index/:documentStorageID/:name
         => documentStorageID (path)
         => name (path)
@@ -475,7 +475,7 @@ Index Get
 ### Info
 
 ```
-Info Get
+Info Get V1
     GET /v1/info/:documentStorageID
         => documentStorageID (path)
         => key (query) (can specify multiple)
@@ -487,7 +487,7 @@ Info Get
 ```
 
 ```
-Info Set
+Info Set V1
     POST /v1/info/:documentStorageID
         => documentStorageID (path)
         => json (body)
@@ -500,7 +500,7 @@ Info Set
 ### Internal
 
 ```
-Internal Set
+Internal Set V1
     POST /v1/internal/:documentStorageID
         => documentStorageID (path)
         => json (body)
