@@ -57,7 +57,9 @@ Association Get
             [
                 {
                     "fromDocumentID" :String,
+                    "fromDocumentRevision" :Int,
                     "toDocumentID" :String,
+                    "toDocumentRevision" :Int,
                 },
                 ...
             ]
