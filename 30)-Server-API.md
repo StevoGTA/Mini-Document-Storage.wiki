@@ -102,7 +102,7 @@ Association Get Value V1
     GET /v1/association/:documentStorageID/:name/:action
         => documentStorageID (path)
         => name (path)
-        => action (path)    Currently only "sum"
+        => action (path) ("detail" or "sum")
         => fromID (query) (can specify multiple)
         => cacheName (query)
         => cachedValueName (query) (can specify multiple)
