@@ -18,7 +18,7 @@ Association Register V1
         => documentStorageID (path)
         => json (body)
             {
-                "name" :String
+                "name" :String,
                 "fromDocumentType" :String,
                 "toDocumentType" :String,
             }
@@ -32,9 +32,9 @@ Association Update V1
         => json (body)
             [
                 {
-                    "action" :"add" or "remove"
-                    "fromID" :String
-                    "toID :String
+                    "action" :"add" or "remove",
+                    "fromID" :String,
+                    "toID :String,
                 }
             ]
 ```
@@ -44,10 +44,10 @@ Association Get V1
     GET /v1/association/:documentStorageID/:name
         => documentStorageID (path)
         => name (path)
-        => fromID -or- toID (query) (optional)
-        => startIndex (query) (optional, default is 0)
-        => count (query) (optional, default is all)
-        => fullInfo (query) (optional, default is 0)
+        => fromID -or- toID (query, optional)
+        => startIndex (query, optional, default is 0)
+        => count (query, optional, default is all)
+        => fullInfo (query, optional, default is 0)
     
         <= Content-Range Header
         <= json (no fromID nor toID given)
@@ -76,22 +76,24 @@ Association Get V1
                     "active" :0/1,
                     "creationDate" :String,
                     "modificationDate" :String,
-                    "json" :{
-                                "key" :Any,
+                    "json" :
+                        {
+                            "key" :Any,
+                            ...
+                        },
+                    "attachments" :
+                        {
+                            id :
+                                {
+                                    "revision" :Int,
+                                    "info" :
+                                        {
+                                            "key" :Any,
+                                            ...
+                                        },
+                                },
                                 ...
-                            },
-                    "attachments":
-                            {
-                                id :
-                                    {
-                                        "revision" :Int,
-                                        "info" :{
-                                                    "key" :Any,
-                                                    ...
-                                                },
-                                    },
-                                    ..
-                            }
+                        },
                 },
                 ...
             ]
@@ -102,16 +104,26 @@ Association Get Value V1
     GET /v1/association/:documentStorageID/:name/:action
         => documentStorageID (path)
         => name (path)
-        => action (path) ("detail" or "sum")
-        => fromID (query) (can specify multiple)
+        => action (path, "detail" or "sum")
+        => fromID (query, can specify multiple)
         => cacheName (query)
-        => cachedValueName (query) (can specify multiple)
+        => cachedValueName (query, can specify multiple)
     
         <= HTTP Status 409 if cache is out of date => call endpoint again
-        <= json
+        <= json (for action "detail")
+            [
+                {
+                    fromID :String,
+                    toID :String,
+                    cachedValueName1 :Int or String,
+                    ...
+                },
+            ]
+        <= json (for action "sum")
             {
-                cachedValueName1 :Int,
-                ..
+                count :Int (total relevant documents)
+                cachedValueName1 :Int or String,
+                ...
             }
 ```
 
@@ -125,15 +137,37 @@ Cache Register V1
             {
                 "name" :String,
                 "documentType" :String,
-                "relevantProperties" :[String]
-                "valueInfos" :[
-                                {
-                                    "name" :String,
-                                    "valueType" :"integer",
-                                    "selector" :String,
-                                },
-                                ...
-                                ]
+                "relevantProperties" :[String],
+                "valueInfos" :
+                    [
+                        {
+                            "name" :String,
+                            "valueType" :"integer" or "string",
+                            "selector" :String,
+                        },
+                        ...
+                    ]
+            }
+```
+
+```
+Cache Get Content V1
+    GET /v1/cache/:documentStorageID/:name
+        => documentStorageID (path)
+        => name (path)
+        => valueName (query, can specify multiple, must specify at least one)
+        => id (query, optional, can specify multiple)
+    
+        <= HTTP Status 409 if cache is out of date => call endpoint again
+        <= json
+            [
+                {
+                    documentID :String,
+                    cachedValueName1 :Int or String,
+                    ...
+                },
+                ...
+            ]
 ```
 
 ### Collection
@@ -149,10 +183,11 @@ Collection Register V1
                 "relevantProperties" :[String],
                 "isUpToDate" :Int (0 or 1)
                 "isIncludedSelector" :String,
-                "isIncludedSelectorInfo" :{
-                                                "key" :Any,
-                                                ...
-                                          },
+                "isIncludedSelectorInfo" :
+                    {
+                        "key" :Any,
+                        ...
+                    },
             }
 ```
 
@@ -171,9 +206,9 @@ Collection Get V1
     GET /v1/collection/:documentStorageID/:name
         => documentStorageID (path)
         => name (path)
-        => startIndex (query) (optional, default is 0)
-        => count (query) (optional, default is all)
-        => fullInfo (query) (optional, default is 0)
+        => startIndex (query, optional, default is 0)
+        => count (query, optional, default is all)
+        => fullInfo (query, optional, default is 0)
     
         <= HTTP Status 409 if collection is out of date => call endpoint again
         <= Content-Range Header
@@ -193,22 +228,24 @@ Collection Get V1
                     "active" :0/1,
                     "creationDate" :String,
                     "modificationDate" :String,
-                    "json" :{
-                                "key" :Any,
-                                ...
-                            },
+                    "json" :
+                        {
+                            "key" :Any,
+                             ...
+                        },
                     "attachments":
-                            {
-                                id :
-                                    {
-                                        "revision" :Int,
-                                        "info" :{
-                                                    "key" :Any,
-                                                    ...
-                                                },
-                                    },
-                                    ..
-                            }
+                        {
+                            id :
+                                {
+                                    "revision" :Int,
+                                    "info" :
+                                        {
+                                            "key" :Any,
+                                            ...
+                                        },
+                                },
+                                ...
+                        },
                 },
                 ...
             ]
@@ -224,13 +261,14 @@ Document Create V1
         => json (body)
             [
                 {
-                    "documentID" :String (optional)
-                    "creationDate" :String (optional)
-                    "modificationDate" :String (optional)
-                    "json" :{
-                                "key" :Any,
-                                ...
-                            }
+                    "documentID" :String (optional),
+                    "creationDate" :String (optional),
+                    "modificationDate" :String (optional),
+                    "json" :
+                        {
+                             "key" :Any,
+                            ...
+                        },
                 },
                 ...
             ]
@@ -239,9 +277,9 @@ Document Create V1
             [
                 {
                     "documentID" :String,
-                    "revision" :Int,
                     "creationDate" :String,
                     "modificationDate" :String,
+                    "revision" :Int,
                 },
                 ...
             ]
@@ -263,11 +301,11 @@ Document Get V1
         => documentType (path)
     
         => sinceRevision (query)
-        => count (query) (optional, default is all)
+        => count (query, optional, default is all)
             -or-
-        => id (query) (can specify multiple)
+        => id (query, can specify multiple)
     
-        => fullInfo (query) (optional, default is 0)
+        => fullInfo (query, optional, default is 0)
     
         <= Content-Range Header
         <= json (fullInfo == 0)
@@ -286,22 +324,24 @@ Document Get V1
                     "active" :0/1,
                     "creationDate" :String,
                     "modificationDate" :String,
-                    "json" :{
-                                "key" :Any,
-                                ...
-                            },
+                    "json" :
+                        {
+                            "key" :Any,
+                            ...
+                        },
                     "attachments":
-                            {
-                                id :
-                                    {
-                                        "revision" :Int,
-                                        "info" :{
-                                                    "key" :Any,
-                                                    ...
-                                                },
-                                    },
-                                    ..
-                            }
+                        {
+                            id :
+                                {
+                                    "revision" :Int,
+                                    "info" :
+                                        {
+                                            "key" :Any,
+                                            ...
+                                        },
+                                },
+                                ...
+                        }
                 },
                 ...
             ]
@@ -316,15 +356,17 @@ Document Update V1
             [
                 {
                     "documentID" :String,
-                    "updated" :{                 Optional
-                                    "key" :Any,
-                                    ...
-                               },
-                    "removed" :[                 Optional
-                                    "key",
-                                    ...
-                               ],
-                    "active" :0/1,                 Optional
+                    "updated" : (optional)
+                        {
+                            "key" :Any,
+                            ...
+                        },
+                    "removed" : (optional)
+                        [
+                            "key",
+                            ...
+                        ],
+                    "active" :0/1 (optional),
                 },
                 ...
             ]
@@ -336,10 +378,11 @@ Document Update V1
                     "revision" :Int,
                     "active" :0/1,
                     "modificationDate" :String,
-                    "json" :{
-                                "key" :Any,
-                                ...
-                            },
+                    "json" :
+                        {
+                            "key" :Any,
+                            ...
+                        },
                 },
                 ...
             ]
@@ -353,10 +396,11 @@ Document Attachment Add V1
         => documentID (path)
         => json (body)
             {
-                "info" :{
-                            "key" :Any,
-                            ...
-                        },
+                "info" :
+                    {
+                        "key" :Any,
+                        ...
+                    },
                 "content" :String (Base64 encoded)
             }
     
@@ -387,16 +431,17 @@ Document Attachment Update V1
         => attachmentID (path)
         => json (body)
             {
-                "info" :{
-                            "key" :Any,
-                            ...
-                        },
-                "content" :String (Base64 encoded)
+                "info" :
+                    {
+                        "key" :Any,
+                        ...
+                    },
+                "content" :String (Base64 encoded),
             }
     
         <= json
             {
-                "revision" :Int
+                "revision" :Int,
             }
 ```
 
@@ -419,12 +464,13 @@ Index Register V1
             {
                 "name" :String,
                 "documentType" :String,
-                "relevantProperties" :[String]
+                "relevantProperties" :[String],
                 "keysSelector" :String,
-                "keysSelectorInfo" :{
-                                        "key" :Any,
-                                        ...
-                                    },
+                "keysSelectorInfo" :
+                    {
+                        "key" :Any,
+                        ...
+                    },
             }
 ```
 
@@ -433,40 +479,42 @@ Index Get V1
     GET /v1/index/:documentStorageID/:name
         => documentStorageID (path)
         => name (path)
-        => key (query) (can specify multiple)
-        => fullInfo (query) (optional, default is 0)
+        => key (query, can specify multiple)
+        => fullInfo (query, optional, default is 0)
     
         <= HTTP Status 409 if collection is out of date => call endpoint again
         <= json (fullInfo == 0)
             {
-                key: {String (documentID) : Int (revision)},
+                "key": {String (documentID) : Int (revision)},
                 ...
             }
         <= json (fullInfo == 1)
             {
-                key:
+                "key":
                     {
                         "documentID" :String,
                         "revision" :Int,
                         "active" :0/1,
                         "creationDate" :String,
                         "modificationDate" :String,
-                        "json" :{
-                                    "key" :Any,
-                                    ...
-                                },
+                        "json" :
+                            {
+                                "key" :Any,
+                                ...
+                            },
                         "attachments":
-                                {
-                                    id :
-                                        {
-                                            "revision" :Int,
-                                            "info" :{
-                                                        "key" :Any,
-                                                        ...
-                                                    },
-                                        },
-                                        ..
-                                }
+                            {
+                                id :
+                                    {
+                                        "revision" :Int,
+                                        "info" :
+                                            {
+                                                "key" :Any,
+                                                ...
+                                            },
+                                    },
+                                    ...
+                            },
                     },
                 ...
             }
@@ -478,7 +526,7 @@ Index Get V1
 Info Get V1
     GET /v1/info/:documentStorageID
         => documentStorageID (path)
-        => key (query) (can specify multiple)
+        => key (query, can specify multiple)
     
         <= json
             {
