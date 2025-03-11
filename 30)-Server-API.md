@@ -122,7 +122,7 @@ Association Get Value V1
         <= json (for action "sum")
             {
                 count :Int (total relevant documents)
-                cachedValueName1 :Int or String,
+                cachedValueName1 :Int,
                 ...
             }
 ```
