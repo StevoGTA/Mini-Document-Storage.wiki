@@ -151,7 +151,7 @@ Cache Register V1
 ```
 
 ```
-Cache Get Content V1
+Cache Get Value V1
     GET /v1/cache/:documentStorageID/:name
         => documentStorageID (path)
         => name (path)
