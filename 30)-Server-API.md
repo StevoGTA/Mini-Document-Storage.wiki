@@ -6,6 +6,8 @@ Return status codes
         Return body is JSON {error: error} (See specific API endpoints for specific errors)
     401: Unauthorized
         Return body is JSON {error: "Invalid authorization"}
+    409: Conflict
+        The Cache/Collection/Index is not up-to-date.  Repeat the same call until receiving a 200 response.
     500: Server internal error
         Return body is JSON {error: "Internal error"}
 ```
