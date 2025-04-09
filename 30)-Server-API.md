@@ -151,6 +151,15 @@ Cache Register V1
 ```
 
 ```
+Cache Status V1
+    HEAD /v1/cache/:documentStorageID/:name
+        => documentStorageID (path)
+        => name (path)
+    
+        <= HTTP Status 409 if cache is out of date or 200 if up-to-date
+```
+
+```
 Cache Get Value V1
     GET /v1/cache/:documentStorageID/:name
         => documentStorageID (path)
@@ -472,6 +481,15 @@ Index Register V1
                         ...
                     },
             }
+```
+
+```
+Index Status V1
+    HEAD /v1/index/:documentStorageID/:name
+        => documentStorageID (path)
+        => name (path)
+    
+        <= HTTP Status 409 if cache is out of date or 200 if up-to-date
 ```
 
 ```
